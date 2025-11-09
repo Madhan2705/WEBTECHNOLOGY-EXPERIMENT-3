@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Famous Scientists Profile</title>
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #232b38;
+    color: #fff;
+    padding: 20px 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.header-title {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.search-box input[type="text"] {
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Banner Styles */
+.banner img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.85;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 6px 24px rgba(33,44,55,0.15);
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 32px 20px;
+    background: #f5f8fa;
+}
+
+.welcome h1 {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    color: #232b38;
+}
+
+.welcome p {
+    font-size: 1.05rem;
+    color: #555;
+}
+
+/* Gallery Styles */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    padding: 36px 30px;
+    background: #eaf1f8;
+    justify-items: center;
+}
+
+.gallery-item {
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 180px;
+    border-radius: 15px;
+    box-shadow: 0 2px 14px rgba(39,68,105,0.15);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, opacity 0.3s;
+    opacity: 0.96;
+}
+
+.gallery-item:nth-child(1) { background-image: url('einstein-thumb.jpg'); }
+.gallery-item:nth-child(2) { background-image: url('curie-thumb.jpg'); }
+.gallery-item:nth-child(3) { background-image: url('newton-thumb.jpg'); }
+.gallery-item:nth-child(4) { background-image: url('lovelace-thumb.jpg'); }
+
+.gallery-item:hover {
+    transform: translateY(-8px) scale(1.04);
+    opacity: 1;
+    box-shadow: 0 6px 24px rgba(39,68,105,0.25);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    background: rgba(25,34,45,0.84);
+    color: #fff;
+    padding: 8px 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+    text-align: center;
+    border-radius: 0 0 15px 15px;
+    opacity: 0.95;
+}
+
+/* Content Sections */
+.content-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 30px;
+    background: #fff;
+    border-bottom: 1px solid #eef3fa;
+}
+
+.content-section img {
+    width: 220px;
+    height: 220px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(44,67,99,0.10);
+    object-fit: cover;
+    margin-right: 16px;
+}
+
+.content-section.reverse {
+    flex-direction: row-reverse;
+    background: #f7fafc;
+}
+
+.content-text {
+    max-width: 600px;
+}
+
+.content-text h2 {
+    color: #25538e;
+    margin-bottom: 12px;
+}
+
+.content-text p {
+    font-size: 1.08rem;
+    color: #35476a;
+}
+
+/* Footer Styles */
+footer {
+    background: #232b38;
+    color: #fff;
+    padding: 18px 0;
+    text-align: center;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .content-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .content-section.reverse {
+        flex-direction: column-reverse;
+    }
+    .content-section img {
+        margin: 0 auto 16px auto;
+    }
+    .content-text {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-title { font-size: 1.3rem; }
+    .banner img { height: 140px; }
+    .gallery { gap: 12px; padding: 18px 8px; }
+    .gallery-item { height: 100px; }
+    .content-section { gap: 12px; padding: 18px 8px; }
+    footer { font-size: 0.92rem; }
+}
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-title">Famous Scientists</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search Scientists..."/>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="banner">
+        <img src="banner.jpg" alt="Science Banner">
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h1>Welcome to the Scientists Gallery</h1>
+        <p>Explore the profiles of pioneering scientists whose groundbreaking discoveries have changed our world. Dive into the stories, achievements, and legacy of each genius.</p>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery">
+        <div class="gallery-item">
+            <div class="gallery-caption">Albert Einstein</div>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-caption">Marie Curie</div>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-caption">Isaac Newton</div>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-caption">Ada Lovelace</div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section">
+        <img src="einstein.jpg" alt="Albert Einstein">
+        <div class="content-text">
+            <h2>Albert Einstein</h2>
+            <p>Known for the theory of relativity, Einstein revolutionized modern physics and won the Nobel Prize in Physics in 1921.</p>
+        </div>
+    </section>
+    <section class="content-section reverse">
+        <div class="content-text">
+            <h2>Marie Curie</h2>
+            <p>The first woman to win a Nobel Prize, Curie's research on radioactivity led to remarkable advances in science and medicine.</p>
+        </div>
+        <img src="curie.jpg" alt="Marie Curie">
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Famous Scientists. All rights reserved.</p>
+        <p>Designed for Web Technology Lab - 23CS2049</p>
+    </footer>
+</body>
+</html>
